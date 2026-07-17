@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northwest Blazers · The Path to Nationals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F6F8; --card:#FFFFFF;
+    --ink:#14161B; --ink2:#39404C; --muted:#79818E; --faint:#AAB1BB;
+    --line:#E6E8EC; --line2:#D3D8DE;
+    --blaze:#2A4CD3; --blaze-soft:#EAEEFC;
+    --red:#DE3A4C; --red-soft:#FBEBED;
+    --green:#0C9C6C; --green-soft:#E4F5EE;
+    --amber:#CE8500; --amber-soft:#FAF0DB;
+    --track:#EEF0F3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased; font-feature-settings:"tnum" 0;
+    padding:0 22px 90px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .serif{font-family:'Fraunces',serif;font-optical-sizing:auto}
+
+  /* masthead */
+  .masthead{padding:52px 0 34px;border-bottom:1.5px solid var(--ink)}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blaze);margin-bottom:16px}
+  h1.title{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:500;font-size:clamp(38px,8vw,64px);line-height:1.0;letter-spacing:-.015em}
+  .standfirst{color:var(--ink2);font-size:15.5px;margin-top:16px;max-width:56ch}
+  .standfirst b{color:var(--ink);font-weight:600}
+
+  /* hero stat */
+  .hero{padding:44px 0;border-bottom:1px solid var(--line);text-align:center}
+  .hero .lab{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .hero .big{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:500;font-size:clamp(84px,22vw,150px);line-height:.9;letter-spacing:-.03em;margin:10px 0 4px;transition:color .35s ease}
+  .hero .verdict{font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:clamp(19px,4vw,26px);color:var(--ink2);min-height:1.3em}
+  .toggle{display:inline-flex;margin-top:26px;border:1px solid var(--line2);border-radius:100px;padding:4px;background:var(--card);gap:2px}
+  .toggle button{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--muted);background:transparent;border:0;padding:9px 18px;border-radius:100px;cursor:pointer;transition:all .18s ease;letter-spacing:.02em}
+  .toggle button:hover{color:var(--ink)}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .toggle button:focus-visible{outline:2px solid var(--blaze);outline-offset:2px}
+  .hero .cap{color:var(--muted);font-size:13px;margin-top:18px;max-width:46ch;margin-left:auto;margin-right:auto}
+  .premises{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--faint);margin-top:20px;text-transform:uppercase}
+
+  /* sections */
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blaze);letter-spacing:.1em;margin-bottom:10px}
+  h2{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:500;font-size:clamp(25px,5vw,34px);line-height:1.08;letter-spacing:-.01em;margin-bottom:14px}
+  .lede{font-size:15.5px;color:var(--ink2);max-width:60ch;margin-bottom:26px}
+  .lede b{color:var(--ink);font-weight:600}
+  .lede .hot{color:var(--red);font-weight:600}
+  .lede .ok{color:var(--green);font-weight:600}
+
+  /* bar chart */
+  .chart{display:flex;flex-direction:column;gap:11px}
+  .row{display:grid;grid-template-columns:132px 1fr 46px;align-items:center;gap:14px}
+  .row .rl{font-size:13.5px;color:var(--ink2);text-align:right;line-height:1.25}
+  .row .rl .sub{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.03em}
+  .row .rt{height:26px;background:var(--track);border-radius:6px;overflow:hidden;position:relative}
+  .row .rf{height:100%;border-radius:6px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+  .row .rv{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;text-align:right}
+  .f-red{background:var(--red)} .f-green{background:var(--green)} .f-amber{background:var(--amber)} .f-blaze{background:var(--blaze)} .f-faint{background:var(--faint)}
+  .v-red{color:var(--red)} .v-green{color:var(--green)} .v-amber{color:var(--amber)} .v-blaze{color:var(--blaze)} .v-faint{color:var(--muted)}
+
+  /* pull-stat */
+  .pull{margin-top:26px;padding:20px 22px;border-left:3px solid var(--red);background:var(--red-soft);border-radius:0 10px 10px 0}
+  .pull.g{border-left-color:var(--green);background:var(--green-soft)}
+  .pull .n{font-family:'Fraunces',serif;font-weight:500;font-size:34px;line-height:1;color:var(--red)}
+  .pull.g .n{color:var(--green)}
+  .pull .t{font-size:14px;color:var(--ink2);margin-top:6px}
+  .pull .t b{color:var(--ink);font-weight:600}
+
+  /* ladder */
+  .ladder{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .rung{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 18px}
+  .rung + .rung{border-top:1px solid var(--line)}
+  .rung .step{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .rung .step b{color:var(--ink);font-weight:600}
+  .rung .out{font-family:'Fraunces',serif;font-weight:500;font-size:16.5px}
+  .rung .out small{display:block;font-family:'Inter';font-weight:400;font-size:12px;color:var(--muted);margin-top:1px}
+  .rung .pr{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;text-align:right;white-space:nowrap}
+  .rung.bad{background:var(--red-soft)} .rung.bad .out{color:var(--red)} .rung.bad .pr{color:var(--red)}
+  .rung.tie{background:var(--amber-soft)} .rung.tie .out{color:var(--amber)} .rung.tie .pr{color:var(--amber)}
+  .rung.good{background:var(--green-soft)} .rung.good .out{color:var(--green)} .rung.good .pr{color:var(--green)}
+
+  /* bottom line */
+  .bottom{padding:48px 0 8px;border-bottom:0}
+  .bottom h2{color:var(--blaze)}
+  .bl-list{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .bl{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+  .bl .num{font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--faint);line-height:1.1}
+  .bl p{font-size:15.5px;color:var(--ink2)}
+  .bl p b{color:var(--ink);font-weight:600}
+  .bl p .hot{color:var(--red);font-weight:600} .bl p .ok{color:var(--green);font-weight:600}
+
+  .foot{margin-top:44px;color:var(--faint);font-size:12px;line-height:1.7}
+  .foot b{color:var(--muted)}
+
+  @media(max-width:560px){
+    .row{grid-template-columns:96px 1fr 40px;gap:10px}
+    .row .rl{font-size:12px}
+    .rung{grid-template-columns:1fr auto}
+    .rung .step{grid-column:1/-1;margin-bottom:2px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">Northwest Blazers · U15 · Western Conference</div>
+    <h1 class="title">The path to<br>Nationals</h1>
+    <p class="standfirst">Forfeit locked, you finish on <b>10 points</b> if you win your four Leg 2 games. Bay Area Warriors take one West Coast ticket almost for certain. This is the fight for the other one — and it runs entirely through <b>South Central A</b>.</p>
+  </header>
+
+  <div class="hero">
+    <div class="lab">Chance of reaching Nationals</div>
+    <div class="big serif" id="big">45%</div>
+    <div class="verdict" id="verdict">A coin-flip you're the slight underdog in.</div>
+    <div class="toggle" id="toggle" role="group" aria-label="Win margin">
+      <button data-m="barely">Barely · 36%</button>
+      <button data-m="ok" aria-pressed="true">OK · 45%</button>
+      <button data-m="big">Big · 60%</button>
+    </div>
+    <p class="cap">How big you win your four sets the number — because your ties are decided on net run rate.</p>
+    <div class="premises">Premises — forfeit result · win all 4 · NRR breaks ties</div>
+  </div>
+
+  <!-- 01 bubble team -->
+  <section>
+    <div class="eyebrow">01 — Where you land</div>
+    <h2>You're a bubble team, sitting one place short</h2>
+    <p class="lede">Win all four and your <b>most likely finish isn't 2nd — it's 3rd</b>. You cross the line into a knot of teams on the same points and get squeezed out just below the cut more often than you sneak above it. The margin between in and out is razor-thin.</p>
+    <div class="chart">
+      <div class="row"><div class="rl">1st place</div><div class="rt"><div class="rf f-green" style="width:2%"></div></div><div class="rv v-green">2%</div></div>
+      <div class="row"><div class="rl">2nd place<span class="sub">you're in</span></div><div class="rt"><div class="rf f-blaze" style="width:43%"></div></div><div class="rv v-blaze">43%</div></div>
+      <div class="row"><div class="rl">3rd place<span class="sub">just miss</span></div><div class="rt"><div class="rf f-red" style="width:53%"></div></div><div class="rv v-red">53%</div></div>
+      <div class="row"><div class="rl">4th or lower</div><div class="rt"><div class="rf f-faint" style="width:2%"></div></div><div class="rv v-faint">2%</div></div>
+    </div>
+  </section>
+
+  <!-- 02 most likely ending -->
+  <section>
+    <div class="eyebrow">02 — The most likely ending</div>
+    <h2>It ends in a net-run-rate tie with South Central A</h2>
+    <p class="lede">One scenario dwarfs every other. South Central A's single most probable finish is <b>level with you on 10</b> — they win two of their last three. And when you're tied, the forfeit-dented run rate means you usually lose the split. <span class="hot">This one exit is ~30% of all outcomes</span> — more likely than any other way your season ends.</p>
+    <div class="chart">
+      <div class="row"><div class="rl">SCA on 12<span class="sub">above you</span></div><div class="rt"><div class="rf f-red" style="width:23%"></div></div><div class="rv v-red">23%</div></div>
+      <div class="row"><div class="rl">SCA on 10<span class="sub">ties you → NRR</span></div><div class="rt"><div class="rf f-amber" style="width:46%"></div></div><div class="rv v-amber">46%</div></div>
+      <div class="row"><div class="rl">SCA on 8<span class="sub">below you</span></div><div class="rt"><div class="rf f-green" style="width:27%"></div></div><div class="rv v-green">27%</div></div>
+      <div class="row"><div class="rl">SCA on 6<span class="sub">below you</span></div><div class="rt"><div class="rf f-green" style="width:4%"></div></div><div class="rv v-green">4%</div></div>
+    </div>
+    <div class="pull">
+      <div class="n">90%</div>
+      <div class="t">of the times you miss Nationals, <b>South Central A is one of the two teams above you</b>. They are the door you have to get through — nobody else.</div>
+    </div>
+  </section>
+
+  <!-- 03 one loss isn't enough -->
+  <section>
+    <div class="eyebrow">03 — The trap</div>
+    <h2>One South Central A loss won't save you</h2>
+    <p class="lede">This is the part that's easy to get wrong. A single SCA defeat only drops them to <b>10 — a tie you'll probably lose</b>. To finish clear below you, <span class="ok">they have to lose two of their three</span>. Rooting for one upset isn't enough; you need the door shut twice.</p>
+    <div class="ladder">
+      <div class="rung bad">
+        <div class="step">SCA lose <b>0</b> → <b>12 pts</b></div>
+        <div class="out">Above you<small>you're out</small></div>
+        <div class="pr">23%</div>
+      </div>
+      <div class="rung tie">
+        <div class="step">SCA lose <b>1</b> → <b>10 pts</b></div>
+        <div class="out">Ties you<small>NRR decides — usually against you</small></div>
+        <div class="pr">46%</div>
+      </div>
+      <div class="rung good">
+        <div class="step">SCA lose <b>2</b> → <b>8 pts</b></div>
+        <div class="out">Clear below → you're in<small>this is the one you need</small></div>
+        <div class="pr">27%</div>
+      </div>
+      <div class="rung good">
+        <div class="step">SCA lose <b>3</b> → <b>6 pts</b></div>
+        <div class="out">Clear below → you're in<small></small></div>
+        <div class="pr">4%</div>
+      </div>
+    </div>
+    <div class="pull g">
+      <div class="n">31%</div>
+      <div class="t">chance South Central A loses <b>two or more</b> — the outcome that hands you a clean ticket. That, plus Warriors taking the other spot, is your straightest road in.</div>
+    </div>
+  </section>
+
+  <!-- 04 where SCA cracks -->
+  <section>
+    <div class="eyebrow">04 — Where the cracks are</div>
+    <h2>Where South Central A is likeliest to drop a game</h2>
+    <p class="lede">Their three remaining games, ranked by how likely SCA is to <b>lose</b> each. Their coin-flip against Bay Area Warriors is your best single hope of a slip — but remember, you need <b>two</b> of these to land.</p>
+    <div class="chart">
+      <div class="row"><div class="rl">vs BA Warriors<span class="sub">50/50 game</span></div><div class="rt"><div class="rf f-blaze" style="width:50%"></div></div><div class="rv v-blaze">50%</div></div>
+      <div class="row"><div class="rl">vs BA Challengers<span class="sub">SCA favoured</span></div><div class="rt"><div class="rf f-blaze" style="width:40%"></div></div><div class="rv v-blaze">40%</div></div>
+      <div class="row"><div class="rl">vs LA Avengers<span class="sub">would be an upset</span></div><div class="rt"><div class="rf f-blaze" style="width:22%"></div></div><div class="rv v-blaze">22%</div></div>
+    </div>
+    <p class="cap" style="margin-top:20px;color:var(--muted);font-size:13px">Chance SCA loses each game. The two most probable slips — against Warriors and Challengers — are also the two that cost <em>you</em> nothing, since neither of those teams can finish above you anyway.</p>
+  </section>
+
+  <!-- 05 NRR lever -->
+  <section>
+    <div class="eyebrow">05 — Your one lever</div>
+    <h2>It comes down to net run rate — so win ugly-big</h2>
+    <p class="lede">Two-thirds of the time, your fate hinges on a tie you're sitting in. Your bat is the only thing you control that touches it: the bigger you win your four, the more of those ties flip your way. This is the difference between a long shot and a favourite.</p>
+    <div class="chart" id="marginChart">
+      <div class="row" data-m="barely"><div class="rl">Barely<span class="sub">scrape home</span></div><div class="rt"><div class="rf f-red" style="width:36%"></div></div><div class="rv v-red">36%</div></div>
+      <div class="row" data-m="ok"><div class="rl">OK<span class="sub">comfortable</span></div><div class="rt"><div class="rf f-amber" style="width:45%"></div></div><div class="rv v-amber">45%</div></div>
+      <div class="row" data-m="big"><div class="rl">Big<span class="sub">thumping</span></div><div class="rt"><div class="rf f-green" style="width:60%"></div></div><div class="rv v-green">60%</div></div>
+    </div>
+    <div class="pull">
+      <div class="n">67%</div>
+      <div class="t">of all outcomes involve a <b>tie you're part of</b>. Net run rate isn't a footnote here — it's the mechanism that decides your season.</div>
+    </div>
+  </section>
+
+  <!-- 06 swing games -->
+  <section>
+    <div class="eyebrow">06 — What to watch</div>
+    <h2>What actually moves the needle</h2>
+    <p class="lede">Every result worth watching, ranked by how many percentage points it swings your chance. <b>South Central A's games are worth roughly double</b> a Warriors slip — because one SCA loss caps a rival you're level with, while Warriors has too much cushion for a single defeat to drop them below you.</p>
+    <div class="chart">
+      <div class="row"><div class="rl">SCA lose to Avengers</div><div class="rt"><div class="rf f-blaze" style="width:100%"></div></div><div class="rv v-blaze">+36</div></div>
+      <div class="row"><div class="rl">SCA lose to Challengers</div><div class="rt"><div class="rf f-blaze" style="width:81%"></div></div><div class="rv v-blaze">+29</div></div>
+      <div class="row"><div class="rl">SCA lose to Warriors</div><div class="rt"><div class="rf f-blaze" style="width:81%"></div></div><div class="rv v-blaze">+29</div></div>
+      <div class="row"><div class="rl">Warriors lose to Titans</div><div class="rt"><div class="rf f-faint" style="width:47%"></div></div><div class="rv v-faint">+17</div></div>
+      <div class="row"><div class="rl">Warriors lose to MW Red</div><div class="rt"><div class="rf f-faint" style="width:45%"></div></div><div class="rv v-faint">+16</div></div>
+      <div class="row"><div class="rl">Warriors lose to NC Warriors</div><div class="rt"><div class="rf f-faint" style="width:39%"></div></div><div class="rv v-faint">+14</div></div>
+    </div>
+  </section>
+
+  <!-- bottom line -->
+  <section class="bottom">
+    <div class="eyebrow">The bottom line</div>
+    <h2>What it comes down to</h2>
+    <div class="bl-list">
+      <div class="bl"><div class="num">1</div><p><b>Win all four, and win them big.</b> That's the whole of your control, and it moves you from <span class="hot">36%</span> to <span class="ok">60%</span>. Every extra run is a tie-break edge you'll likely need.</p></div>
+      <div class="bl"><div class="num">2</div><p>Your season is a <b>race with South Central A for second</b>. Warriors are gone; the Central and LA sides can't pass you. It's you and SCA for one ticket.</p></div>
+      <div class="bl"><div class="num">3</div><p><b>You need SCA to lose twice, not once.</b> One loss just makes a tie you'll probably drop. Root for it in their games against <b>Warriors and Challengers</b> — the slips that cost you nothing.</p></div>
+      <div class="bl"><div class="num">4</div><p>The most likely way it ends is a <span class="hot">net-run-rate tie with SCA that you lose</span>. Winning big is the one thing that rewrites that ending.</p></div>
+    </div>
+    <p class="foot"><b>On the numbers:</b> match win-chances are modelled from Leg 1 form (Warriors and South Central A elite; Challengers strong; Avengers the underdog), run over a million simulated Leg 2s. Treat them as well-grounded estimates — the ordering and the size of the gaps are what's solid. Assumes net run rate carries into Leg 2 the way points do; the official CricClubs entry governs the exact figures.</p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA={
+    barely:{pct:"36%",color:"var(--red)",verdict:"A long shot — scraping wins leave you short."},
+    ok:    {pct:"45%",color:"var(--ink)",verdict:"A coin-flip you're the slight underdog in."},
+    big:   {pct:"60%",color:"var(--green)",verdict:"Favourite — big wins tilt the ties your way."}
+  };
+  var big=document.getElementById("big"),
+      verdict=document.getElementById("verdict"),
+      toggle=document.getElementById("toggle"),
+      marginRows=document.querySelectorAll("#marginChart .row");
+
+  function setActive(m){
+    var d=DATA[m];
+    big.textContent=d.pct; big.style.color=d.color;
+    verdict.textContent=d.verdict;
+    Array.prototype.forEach.call(toggle.querySelectorAll("button"),function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-m")===m ? "true":"false");
+    });
+    Array.prototype.forEach.call(marginRows,function(r){
+      r.style.opacity = r.getAttribute("data-m")===m ? "1":"0.38";
+    });
+  }
+  toggle.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    setActive(b.getAttribute("data-m"));
+  });
+  setActive("ok");
+})();
+</script>
+</body>
+</html>
