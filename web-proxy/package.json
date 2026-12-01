@@ -1,0 +1,17 @@
+{
+  "name": "passage-web-proxy",
+  "version": "1.0.0",
+  "description": "A privacy-respecting web proxy with a browser-like UI and strict SSRF protection.",
+  "main": "server/index.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:env": "node --env-file=.env server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  }
+}
